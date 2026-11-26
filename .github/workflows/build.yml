@@ -117,7 +117,7 @@ jobs:
           version=$(node -p "require('./src-tauri/tauri.conf.json').version")
           rel="src-tauri/target/${{ matrix.target }}/release"
           out="$RUNNER_TEMP/out"; mkdir -p "$out"
-          one() { local n; n=$(ls -1 $1 2>/dev/null | wc -l); [ "$n" = 1 ] || { echo "expected one $1, found $n"; exit 1; }; ls -1 $1; }
+          one() { local n; n=$(ls -1 $1 2>/dev/null | wc -l | tr -d ' '); [ "$n" = 1 ] || { echo "expected one $1, found $n"; exit 1; }; ls -1 $1; }
           case "${{ runner.os }}" in
             Windows)
               cp "$(one "$rel/bundle/nsis/*-setup.exe")" "$out/PolicyBook-$version-win-x64-setup.exe"
@@ -164,7 +164,7 @@ jobs:
           [ "$TAG" = "v$version" ] || { echo "Tag $TAG does not match app version $version"; exit 1; }
           grep -q "^version = \"$version\"" src-tauri/Cargo.toml || { echo "Cargo.toml version mismatch"; exit 1; }
           cd assets
-          [ "$(ls -1 | wc -l)" = 5 ] || { ls -la; echo "expected 5 packages"; exit 1; }
+          [ "$(ls -1 | wc -l | tr -d ' ')" = 5 ] || { ls -la; echo "expected 5 packages"; exit 1; }
           sha256sum PolicyBook-* > SHA256SUMS.txt
           cat SHA256SUMS.txt
           cat > ../notes.md <<'NOTES'
