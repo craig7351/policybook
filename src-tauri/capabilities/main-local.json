@@ -1,0 +1,6 @@
+{
+  "identifier": "main-local",
+  "description": "Local application window, no frontend plugin permissions.",
+  "windows": ["main"],
+  "permissions": []
+}

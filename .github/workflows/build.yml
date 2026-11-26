@@ -1,0 +1,192 @@
+name: Build and release
+
+# push / pull request → tests only (Windows).
+# tag v*.*.* → tests, build Windows / macOS / Linux, publish a GitHub Release.
+# Run workflow (manual) → tests and builds; packages kept as workflow artifacts, no release.
+on:
+  push:
+    branches: [main]
+    tags: ['v*.*.*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
+env:
+  CARGO_TERM_COLOR: always
+  TAURI_CLI: '@tauri-apps/cli@2.12.6'
+
+jobs:
+  test:
+    name: Tests (Windows)
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Rust toolchain
+        shell: bash
+        run: rustup toolchain install stable --profile minimal --component rustfmt,clippy && rustup default stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+      - name: Frontend IPC bridge
+        run: node --test tests/bridge.test.cjs
+      - name: Rust formatting
+        run: cargo fmt --all --manifest-path src-tauri/Cargo.toml -- --check
+      - name: Clippy (warnings are errors)
+        run: cargo clippy --locked --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings
+      - name: Rust tests
+        run: cargo test --locked --manifest-path src-tauri/Cargo.toml
+
+  build:
+    name: Build ${{ matrix.name }}
+    needs: test
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Windows x64
+            os: windows-2025
+            target: x86_64-pc-windows-msvc
+            rust_targets: x86_64-pc-windows-msvc
+            bundles: nsis
+            config: '{}'
+            extra: --no-binary-patching
+          - name: macOS (Apple silicon + Intel)
+            os: macos-latest
+            target: universal-apple-darwin
+            rust_targets: aarch64-apple-darwin x86_64-apple-darwin
+            bundles: app,dmg
+            config: '{}'
+            extra: ''
+          - name: Linux x64
+            os: ubuntu-22.04
+            target: x86_64-unknown-linux-gnu
+            rust_targets: x86_64-unknown-linux-gnu
+            bundles: deb,appimage
+            # Debian package names must be ASCII.
+            config: '{"productName":"PolicyBook"}'
+            extra: ''
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Rust toolchain
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+          rustup target add ${{ matrix.rust_targets }}
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+          key: ${{ matrix.target }}
+      - name: Linux build dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev patchelf file
+      - name: Build
+        run: >-
+          npm exec --yes --package=${{ env.TAURI_CLI }} --
+          tauri build --ci --no-sign ${{ matrix.extra }} --target ${{ matrix.target }} --bundles ${{ matrix.bundles }}
+          --config '${{ matrix.config }}' -- --locked
+      - name: Stage packages
+        run: |
+          set -euo pipefail
+          version=$(node -p "require('./src-tauri/tauri.conf.json').version")
+          rel="src-tauri/target/${{ matrix.target }}/release"
+          out="$RUNNER_TEMP/out"; mkdir -p "$out"
+          one() { local n; n=$(ls -1 $1 2>/dev/null | wc -l); [ "$n" = 1 ] || { echo "expected one $1, found $n"; exit 1; }; ls -1 $1; }
+          case "${{ runner.os }}" in
+            Windows)
+              cp "$(one "$rel/bundle/nsis/*-setup.exe")" "$out/PolicyBook-$version-win-x64-setup.exe"
+              cp "$rel/policybook.exe" "$out/PolicyBook-$version-win-x64-portable.exe" ;;
+            macOS)
+              cp "$(one "$rel/bundle/dmg/*.dmg")" "$out/PolicyBook-$version-macos-universal.dmg" ;;
+            Linux)
+              cp "$(one "$rel/bundle/appimage/*.AppImage")" "$out/PolicyBook-$version-linux-x64.AppImage"
+              cp "$(one "$rel/bundle/deb/*.deb")" "$out/PolicyBook-$version-linux-x64.deb" ;;
+          esac
+          for f in "$out"/*; do [ -s "$f" ] || { echo "empty: $f"; exit 1; }; done
+          ls -la "$out" | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: policybook-${{ matrix.target }}
+          path: ${{ runner.temp }}/out/*
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+
+  release:
+    name: Publish GitHub Release
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          path: assets
+          merge-multiple: true
+      - name: Check version, write checksums, publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          version=$(node -p "require('./src-tauri/tauri.conf.json').version")
+          [ "$TAG" = "v$version" ] || { echo "Tag $TAG does not match app version $version"; exit 1; }
+          grep -q "^version = \"$version\"" src-tauri/Cargo.toml || { echo "Cargo.toml version mismatch"; exit 1; }
+          cd assets
+          [ "$(ls -1 | wc -l)" = 5 ] || { ls -la; echo "expected 5 packages"; exit 1; }
+          sha256sum PolicyBook-* > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+          cat > ../notes.md <<'NOTES'
+          ## 下載
+
+          | 系統 | 檔案 |
+          |---|---|
+          | Windows 10/11 | `-win-x64-setup.exe`（安裝版）或 `-win-x64-portable.exe`（免安裝，需要 WebView2） |
+          | macOS 11 以上（Apple 晶片與 Intel） | `-macos-universal.dmg` |
+          | Linux x64 | `-linux-x64.AppImage` 或 `-linux-x64.deb` |
+
+          所有檔案都未經程式碼簽章：
+
+          - **Windows**：SmartScreen 出現「Windows 已保護您的電腦」時，按「其他資訊」→「仍要執行」。
+          - **macOS**：第一次開啟若顯示「無法打開」或「已損毀」，把 App 拖到「應用程式」後，在終端機執行 `xattr -cr "/Applications/家保簿 PolicyBook.app"`，再打開一次。
+          - **Linux**：AppImage 需先 `chmod +x` 再執行。
+
+          可用 `SHA256SUMS.txt` 核對下載的檔案。
+          NOTES
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists; replacing its packages."
+            gh release upload "$TAG" PolicyBook-* SHA256SUMS.txt --clobber
+          else
+            gh release create "$TAG" PolicyBook-* SHA256SUMS.txt --title "家保簿 PolicyBook $TAG" --notes-file ../notes.md --verify-tag
+          fi

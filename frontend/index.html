@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src ipc: http://ipc.localhost; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>家保簿 PolicyBook</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="bridge.js"></script>
+  <script defer src="diagnostics.js"></script>
+  <script defer src="help.js"></script>
+  <script defer src="renderer.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到主內容</a>
+  <section id="welcome" class="welcome" aria-labelledby="welcome-title">
+    <div class="welcome-card">
+      <span class="monogram" aria-hidden="true"><svg viewBox="40 40 944 944" aria-hidden="true" focusable="false"><rect x="230" y="207" width="564" height="610" rx="70" fill="#faf6ee"/><path d="M300 207h30v610h-30a70 70 0 0 1-70-70v-470a70 70 0 0 1 70-70z" fill="#ece2d2"/><path d="M390 517L562 357L734 517H694V697H594V587H530V697H430V517Z" fill="#c96442"/></svg></span>
+      <p class="eyebrow">PolicyBook · 本機家庭保單管理</p>
+      <h1 id="welcome-title">家保簿</h1>
+      <p id="welcome-intro">先選擇一個保單資料夾。保單與理賠都會存成 Markdown 檔案，日後可用文字編輯器開啟。</p>
+      <div id="user-pick" class="user-pick" hidden></div>
+      <div class="welcome-actions"><button type="button" id="pick-first" class="primary">選擇資料夾</button><button type="button" data-copy-diagnostics>複製診斷記錄</button><button type="button" data-toggle-debug aria-controls="debug-panel" aria-expanded="false">Debug</button></div>
+      <p id="welcome-copy-status" class="muted diagnostic-status" role="status"></p>
+      <details id="diagnostics-static" class="diagnostic-static"><summary>按鈕無回應時</summary><p>若「複製診斷記錄」也無反應，請手動複製下列診斷代碼。</p><label>診斷代碼<textarea readonly rows="2">startup_buttons_not_responding</textarea></label></details>
+      <p class="muted">手動管理可離線使用，不需要登入。</p>
+      <p id="welcome-status" class="error" role="status"></p>
+    </div>
+  </section>
+  <div id="shell" class="shell" hidden>
+    <aside class="sidebar">
+      <div class="brand"><span class="monogram" aria-hidden="true"><svg viewBox="40 40 944 944" aria-hidden="true" focusable="false"><rect x="230" y="207" width="564" height="610" rx="70" fill="#faf6ee"/><path d="M300 207h30v610h-30a70 70 0 0 1-70-70v-470a70 70 0 0 1 70-70z" fill="#ece2d2"/><path d="M390 517L562 357L734 517H694V697H594V587H530V697H430V517Z" fill="#c96442"/></svg></span><div><strong>家保簿</strong><small>PolicyBook</small></div></div>
+      <nav aria-label="主要導覽">
+        <button type="button" data-view="overview" aria-current="page">總覽</button>
+        <button type="button" data-view="policies">保單清單</button>
+        <button type="button" data-view="claims">理賠追蹤</button>
+        <button type="button" data-view="notes">筆記</button>
+        <button type="button" data-view="ai">AI 對話</button>
+      </nav>
+    </aside>
+    <main id="main" tabindex="-1">
+      <header class="top"><button type="button" id="user-switch" class="user-switch" aria-haspopup="menu" title="切換使用者"><span id="user-avatar" class="avatar" aria-hidden="true"></span><span class="user-text"><span class="eyebrow">使用者</span><strong id="user-name"></strong></span><span class="user-caret" aria-hidden="true">▾</span></button><div class="top-actions"><button type="button" id="open-help" class="settings-btn help-btn" title="使用說明（F1）"><span aria-hidden="true">?</span> 說明</button><button type="button" id="open-settings" class="settings-btn" title="設定（Ctrl+,）"><span aria-hidden="true">⚙</span> 設定</button></div></header>
+      <p id="shell-copy-status" class="muted diagnostic-status" role="status"></p>
+      <p id="status" class="status" role="status" hidden></p>
+      <div id="screen"></div>
+    </main>
+  </div>
+  <section id="debug-panel" class="debug-panel" aria-labelledby="debug-title" hidden>
+    <header class="debug-head"><div><h2 id="debug-title">Debug · 即時診斷</h2><p id="debug-source" class="muted">正在讀取診斷記錄…</p></div><button type="button" id="debug-close" aria-label="關閉 Debug" class="icon-btn">×</button></header>
+    <p class="debug-privacy muted">只顯示程式事件，不包含檔案路徑、保單內容或憑證。</p>
+    <pre id="debug-output" tabindex="0" aria-label="即時事件"></pre>
+    <footer class="debug-footer"><p id="debug-copy-status" class="muted diagnostic-status" role="status"></p><button type="button" data-copy-diagnostics>複製診斷記錄</button></footer>
+  </section>
+  <dialog id="diagnostics-dialog" aria-labelledby="diagnostics-title">
+    <header class="dialog-head"><h2 id="diagnostics-title">診斷記錄</h2></header>
+    <p>這個視窗未能自動複製。請選取文字，再按 Ctrl+C（Mac：⌘C）。</p>
+    <label>可手動複製的診斷記錄<textarea id="diagnostics-text" rows="9" readonly spellcheck="false"></textarea></label>
+    <footer class="actions"><button type="button" id="diagnostics-done">關閉</button></footer>
+  </dialog>
+  <dialog id="record-dialog" aria-labelledby="record-title">
+    <form id="record-form">
+      <header class="dialog-head"><h2 id="record-title"></h2><button type="button" data-close="record-dialog" class="icon-btn" aria-label="關閉">×</button></header>
+      <p id="draft-notice" class="callout" hidden></p>
+      <div id="record-fields" class="fields"></div>
+      <p id="record-error" role="alert" class="error"></p>
+      <footer class="actions"><button type="button" data-close="record-dialog">取消</button><button type="submit" class="primary">儲存</button></footer>
+    </form>
+  </dialog>
+  <dialog id="consent-dialog" aria-labelledby="consent-title">
+    <header class="dialog-head"><h2 id="consent-title">確認送給 Claude 的內容</h2><button type="button" data-close="consent-dialog" class="icon-btn" aria-label="關閉">×</button></header>
+    <p id="consent-lead">以下內容會透過你電腦上的 Claude Code 送給 AI 供應商處理，並非離線辨識。請確認不含你不想分享的個資。</p>
+    <div id="consent-body"></div>
+    <p class="consent-disclaimer">免責聲明：AI 的回答與辨識可能出錯，僅供參考，不構成保險、法律或理財建議；權益以保險公司正式文件為準。資料將依該 AI 服務商的條款處理。完整說明見 設定 → AI。</p>
+    <footer class="actions"><button type="button" data-close="consent-dialog">取消</button><button type="button" id="send-confirmed" class="primary">同意並送出</button></footer>
+  </dialog>
+  <dialog id="photo-dialog" class="photo-dialog" aria-labelledby="photo-title" aria-describedby="photo-count">
+    <header class="photo-head">
+      <div class="photo-heading"><h2 id="photo-title"></h2><small id="photo-count"></small></div>
+      <div class="photo-tools">
+        <div id="photo-filter" class="segmented" role="group" aria-label="篩選"></div>
+        <div id="photo-sizes" class="segmented" role="group" aria-label="預覽大小"></div>
+        <button type="button" id="photo-folder" class="ghost">開啟資料夾</button>
+        <button type="button" id="photo-upload" class="primary">上傳</button>
+        <button type="button" id="photo-close" class="icon-btn" aria-label="關閉">×</button>
+      </div>
+    </header>
+    <p id="photo-status" class="status" role="status" hidden></p>
+    <div id="photo-body" class="photo-body"></div>
+    <p class="photo-hint muted">可把照片、PDF 或 .md 直接拖進這個視窗上傳（照片會轉成 WebP 存檔）· 把 .md 拖到 PDF 卡片上就成為它的文字版 · 點圖片放大（← → 切換、Esc 關閉）</p>
+    <section id="photo-viewer" class="photo-viewer" aria-label="圖片放大檢視" hidden></section>
+  </dialog>
+  <dialog id="policy-drawer" class="drawer" aria-label="保單詳情">
+    <header class="dialog-head"><h2>保單詳情</h2><button type="button" data-close="policy-drawer" class="icon-btn" aria-label="關閉">×</button></header>
+    <div id="drawer-body"></div>
+  </dialog>
+  <dialog id="settings-dialog" class="settings-dialog" aria-labelledby="settings-title">
+    <header class="dialog-head"><h2 id="settings-title">設定</h2><button type="button" data-close="settings-dialog" class="icon-btn" aria-label="關閉">×</button></header>
+    <div class="settings-body"><nav id="settings-tabs" class="settings-tabs" role="tablist" aria-label="設定分類"></nav><section id="settings-pane" class="settings-pane" role="tabpanel"></section></div>
+    <p id="settings-status" class="settings-status" role="status"></p>
+  </dialog>
+  <dialog id="fill-dialog" class="fill-dialog" aria-labelledby="fill-title">
+    <header class="dialog-head"><h2 id="fill-title">從文字版補齊欄位</h2><button type="button" data-close="fill-dialog" class="icon-btn" aria-label="關閉">×</button></header>
+    <div id="fill-body"></div>
+    <footer class="actions"><button type="button" data-close="fill-dialog">取消</button><button type="button" id="fill-save" class="primary">套用勾選的欄位</button></footer>
+  </dialog>
+  <dialog id="ask-dialog" aria-labelledby="ask-title">
+    <header class="dialog-head"><h2 id="ask-title">請確認</h2></header>
+    <p id="ask-text"></p>
+    <footer class="actions"><button type="button" id="ask-no">取消</button><button type="button" id="ask-yes" class="danger">刪除</button></footer>
+  </dialog>
+  <dialog id="delete-dialog" aria-labelledby="delete-title">
+    <header class="dialog-head"><h2 id="delete-title">確認刪除紀錄</h2></header>
+    <p id="delete-text"></p><p id="delete-error" class="error" role="alert"></p>
+    <footer class="actions"><button type="button" data-close="delete-dialog" autofocus>取消</button><button type="button" id="delete-detach" hidden>附約改成獨立保單，只刪主約</button><button type="button" id="delete-confirmed" class="danger">刪除紀錄</button></footer>
+  </dialog>
+</body>
+</html>

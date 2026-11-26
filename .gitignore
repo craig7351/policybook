@@ -1,0 +1,11 @@
+node_modules/
+build/
+.env*
+*.log
+vault/
+policies/
+claims/
+photos/
+/src-tauri/target/
+/dist/
+/src-tauri/gen/
