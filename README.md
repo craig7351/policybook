@@ -1,5 +1,7 @@
 # 家保簿 PolicyBook · Tauri 2 桌面版
 
+介紹網頁：<https://craig7351.github.io/policybook/>
+
 本機的家庭保單管理工具。保單、理賠、筆記與 AI 對話都以 Markdown 檔存在你選的資料夾，可以直接備份或用任何文字編輯器開啟；本軟體沒有伺服器。
 
 以 Tauri 2／Rust 開發，提供 Windows、macOS、Linux 版本。沿用 Electron 時期（v0.1）的 Markdown 保單及理賠格式（`family-policy:v1`），不必轉檔；初次開啟既有資料夾前，建議先備份。
@@ -74,6 +76,7 @@ GitHub Actions（`.github/workflows/build.yml`）：
 - 每次 push／pull request：在 Windows 跑前端測試、格式檢查、clippy 與 Rust 測試。
 - 推送 `v*.*.*` 標籤：測試通過後在 Windows、macOS、Linux 打包，並建立 GitHub Release（附 `SHA256SUMS.txt`）。標籤必須和 `tauri.conf.json` 的版本一致。
 - 手動執行（Run workflow）：只打包，產物放在 workflow 的 Artifacts，不建立 Release。
+- 介紹網頁在 `site/`（純 HTML，截圖只能用虛構資料）；改動推上 main 後由 `.github/workflows/pages.yml` 部署到 GitHub Pages。只改 `site/` 不會觸發測試與打包。
 
 發新版：同步修改 `src-tauri/tauri.conf.json`、`src-tauri/Cargo.toml`（及 `Cargo.lock`）的版本，commit 後：
 

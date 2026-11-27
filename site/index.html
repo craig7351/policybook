@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>家保簿 PolicyBook｜全家的保單，存在你自己的電腦</title>
+    <meta name="description" content="家保簿是免費的本機家庭保單管理工具：保單、理賠、附件與筆記都存成 Markdown 檔在你的資料夾，到期提醒、保單價值曲線，還能用你電腦上的 Claude Code、Codex 或 Antigravity 問 AI。Windows、macOS、Linux 都有。" />
+    <meta property="og:title" content="家保簿 PolicyBook" />
+    <meta property="og:description" content="全家的保單，收進一本存在自己電腦裡的簿子。免費、不用註冊、沒有伺服器。" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://craig7351.github.io/policybook/img/hero.webp" />
+    <meta name="theme-color" content="#c96442" />
+    <link rel="icon" href="img/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body id="top">
+    <header class="nav">
+      <a class="brand" href="#top"><img src="img/icon.png" alt="" width="32" height="32" />家保簿</a>
+      <nav>
+        <a href="#features">功能特色</a>
+        <a href="#ai">AI 怎麼用</a>
+        <a href="#why">為什麼選它</a>
+        <a href="#faq">常見問題</a>
+        <a href="https://github.com/craig7351/policybook">GitHub</a>
+      </nav>
+      <a class="btn btn-dark btn-sm" href="#download">免費下載</a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow">保單 · 理賠 · 提醒 · 問 AI</p>
+        <h1>全家的保單，收進<br /><span class="hl">一本自己的簿子</span></h1>
+        <p class="lead">
+          保單、附約、理賠和筆記一次整理好，繳費、到期自動提醒，還看得到每年的解約金。<br />
+          所有資料都是你電腦上的 Markdown 檔，沒有伺服器、不用註冊。
+        </p>
+        <div class="cta">
+          <a class="btn btn-dark btn-lg" href="#download">免費下載 <span class="arrow">↓</span></a>
+          <a class="btn btn-soft btn-lg" href="#features">看看有哪些功能</a>
+        </div>
+        <p class="platforms"><span>Windows · macOS · Linux</span><span>免費</span><span>原始碼公開</span><span>不用註冊</span></p>
+
+        <div class="hero-shot">
+          <figure class="frame">
+            <div class="frame-bar"><i></i><i></i><i></i></div>
+            <picture>
+              <source srcset="img/hero-dark.webp" media="(prefers-color-scheme: dark)" />
+              <img src="img/hero.webp" width="2000" height="1203" alt="家保簿的保單清單：每張保單一張卡片，列出保險公司、被保險人、保額、保費與附約" />
+            </picture>
+          </figure>
+          <span class="chip c1">📄 PDF 轉文字</span>
+          <span class="chip c2">📈 解約金曲線</span>
+          <span class="chip c3">🔒 送出前先確認</span>
+          <span class="chip c4">👨‍👩‍👧 一人一個資料夾</span>
+        </div>
+      </section>
+
+      <section id="loop" class="loop band">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="eyebrow">怎麼用</p>
+            <h2>收進來、看清楚、問明白</h2>
+          </div>
+          <div class="steps">
+            <div class="step reveal">
+              <div class="step-ico">🗂️</div>
+              <h3>收進來</h3>
+              <p>手動建檔，或拍張保單照片讓 AI 建草稿；PDF 條款、照片都放進同一個保單資料夾。</p>
+            </div>
+            <div class="step-arrow" aria-hidden="true">→</div>
+            <div class="step reveal">
+              <div class="step-ico">📊</div>
+              <h3>看清楚</h3>
+              <p>總覽全家保障，繳費與到期提前提醒；價值表畫成曲線，哪一年解約划算一目了然。</p>
+            </div>
+            <div class="step-arrow" aria-hidden="true">→</div>
+            <div class="step reveal">
+              <div class="step-ico">💬</div>
+              <h3>問明白</h3>
+              <p>「什麼情況不理賠？」「爸爸有哪些醫療險？」直接問，AI 會引用你的保單和條款回答。</p>
+            </div>
+          </div>
+          <div class="tags">
+            <span>主約／附約</span><span>理賠追蹤</span><span>到期提醒</span><span>價值曲線</span><span>PDF 轉文字</span><span>補齊欄位</span><span>問 AI</span><span>筆記</span><span>多位使用者</span><span>最近刪除</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="features">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="eyebrow">功能特色</p>
+            <h2>把散在抽屜裡的保單，<br /><span class="hl">整理成看得懂的樣子</span></h2>
+            <p class="muted">從建檔、提醒到看懂條款，每一步都替你省下翻紙本、打電話問業務員的時間。</p>
+          </div>
+
+          <article class="feat reveal">
+            <div class="feat-text">
+              <p class="tag">保單與理賠</p>
+              <h3>全家的保單，<br />一個畫面看完</h3>
+              <p>每張主約一個資料夾，附約、附件和理賠都跟著它。</p>
+              <ul>
+                <li>大卡、小卡、表格三種檢視，可依成員分組、依險種或公司篩選</li>
+                <li>繳費日、保障到期日提前提醒，總覽頁列出最近要處理的事</li>
+                <li>保險公司、業務員自動上色，資料完整度一眼看出哪張還沒整理</li>
+                <li>理賠追蹤：準備中、已送件、待補件到結案，下一步要做什麼都記得</li>
+              </ul>
+            </div>
+            <figure class="feat-img frame"><img src="img/table.webp" width="2000" height="865" loading="lazy" alt="表格檢視：險種、被保險人、公司、保障、繳費、保額與資料完整度" /></figure>
+          </article>
+
+          <article class="feat rev reveal">
+            <div class="feat-text">
+              <p class="tag">保單價值曲線</p>
+              <h3>哪一年解約，<br />拿回多少一看就懂</h3>
+              <p>把保單文字版裡的價值表（解約金／保險金額）畫成曲線，再疊上估算的已繳保費。</p>
+              <ul>
+                <li>滑鼠移上去或用方向鍵，看每個保單年度的金額</li>
+                <li>直接算出「解約金 ÷ 已繳」的比例，知道何時回本</li>
+              </ul>
+            </div>
+            <figure class="feat-img frame"><img src="img/value.webp" width="1048" height="618" loading="lazy" alt="保單價值曲線：保險金額、解約金與已繳保費三條線，游標顯示第 11 保單年度的數字" /></figure>
+          </article>
+
+          <article class="feat reveal">
+            <div class="feat-text">
+              <p class="tag">附件與文字版</p>
+              <h3>幾十頁的條款，<br />變成能搜尋的文字</h3>
+              <p>保單 PDF 和照片放在保單資料夾裡。PDF 可以交給 AI 轉成 Markdown 文字版，也可以上傳自己轉好的 <code>.md</code>。</p>
+              <ul>
+                <li>文字版是後續「補齊欄位」「問 AI」的依據</li>
+                <li>標明是哪個引擎、哪個模型轉的，或是你自己上傳的</li>
+              </ul>
+            </div>
+            <figure class="feat-img frame narrow-img tall"><img src="img/docs.webp" width="519" height="790" loading="lazy" alt="附件列表：保單條款 PDF 與 AI 轉好的文字版" /></figure>
+          </article>
+
+          <article class="feat rev reveal">
+            <div class="feat-text">
+              <p class="tag">補齊欄位</p>
+              <h3>保單號碼、生效日，<br />讓 AI 幫你抄</h3>
+              <p>AI 從文字版找出保單號碼、要保人、保費、到期日等欄位，跟目前資料並排比較。</p>
+              <ul>
+                <li>空白欄位預設勾選；會蓋掉現有內容的，要你自己確認才勾</li>
+                <li>按下「套用」之前，不會改動任何檔案</li>
+              </ul>
+            </div>
+            <figure class="feat-img frame"><img src="img/fill.webp" width="1408" height="936" loading="lazy" alt="補齊欄位對話框：逐欄比較目前內容與 AI 建議，勾選後套用" /></figure>
+          </article>
+
+          <article class="feat reveal">
+            <div class="feat-text">
+              <p class="tag">筆記</p>
+              <h3>保障健檢、理賠經驗，<br />寫下來就不會忘</h3>
+              <p>Markdown 筆記可以用 <code>@</code> 連結保單，打開保單時就看得到相關筆記。</p>
+              <ul>
+                <li>待辦勾選、表格、釘選常用筆記</li>
+                <li>AI 對話的回答也能一鍵存成筆記</li>
+              </ul>
+            </div>
+            <figure class="feat-img frame"><img src="img/notes.webp" width="2000" height="1203" loading="lazy" alt="筆記編輯器：用 @ 連結保單，下方列出相關保單" /></figure>
+          </article>
+
+          <article class="feat rev reveal">
+            <div class="feat-text">
+              <p class="tag">多位使用者</p>
+              <h3>老公、老婆、爸媽，<br />各自一本簿子</h3>
+              <p>每個人一個資料夾，資料完全分開。左上角一鍵切換，也可以設定成每次啟動先選人。</p>
+              <ul>
+                <li>名字存在資料夾裡，換電腦或複製資料夾也跟著走</li>
+                <li>每個人各自的 AI 設定與最近開啟紀錄</li>
+              </ul>
+            </div>
+            <figure class="feat-img frame narrow-img"><img src="img/users.webp" width="1088" height="1062" loading="lazy" alt="啟動畫面：要開啟誰的保單？列出志明、雅婷、爸媽三位使用者" /></figure>
+          </article>
+
+          <article class="feat reveal">
+            <div class="feat-text">
+              <p class="tag">最近刪除</p>
+              <h3>刪錯了？<br />30 天內都拿得回來</h3>
+              <p>刪掉的保單（連同附件）、理賠、筆記、AI 對話和附件都先放進「最近刪除」。</p>
+              <ul>
+                <li>保單資料夾改過名字，也會還原到正確的位置</li>
+                <li>超過 30 天自動清掉，也可以手動永久刪除</li>
+              </ul>
+            </div>
+            <figure class="feat-img frame"><img src="img/trash.webp" width="1664" height="1280" loading="lazy" alt="設定裡的最近刪除：列出刪除的項目、剩餘天數和還原按鈕" /></figure>
+          </article>
+        </div>
+      </section>
+
+      <section id="ai" class="ai band">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="eyebrow">AI 怎麼用</p>
+            <h2>用你自己的 AI 帳號，<br /><span class="hl">每次送出前都先給你看</span></h2>
+            <p class="muted">家保簿不經過任何伺服器，AI 功能是呼叫你電腦上已經安裝並登入的命令列工具，不用另外申請 API key。</p>
+          </div>
+
+          <div class="engines reveal">
+            <div class="engine"><b>Claude Code</b><span>PDF 直接讀，最多 20 MB</span></div>
+            <div class="engine"><b>Codex</b><span>逐頁轉圖片送出，最多 40 頁（PDF 僅 Windows）</span></div>
+            <div class="engine"><b>Antigravity</b><span>PDF 直接讀，最多 200 MB</span></div>
+          </div>
+
+          <article class="feat reveal">
+            <div class="feat-text">
+              <p class="tag">問 AI</p>
+              <h3>問全部保單，<br />或只問這一張</h3>
+              <p>從保單卡片按「問 AI」，就只會送出這張保單的資料、條款文字版和相關筆記。</p>
+              <ul>
+                <li>內建常見問題：保障什麼、什麼情況不理賠、理賠要準備什麼</li>
+                <li>可選模型、可選要不要上網查詢、要不要附上前幾輪問答</li>
+                <li>拍張保單照片，AI 判斷是新保單還是現有保單的資料，建成草稿</li>
+                <li>顯示用量額度，避免問到一半被限流</li>
+              </ul>
+            </div>
+            <figure class="feat-img frame"><img src="img/ask.webp" width="2000" height="1203" loading="lazy" alt="AI 對話：只問陳志明的幸福人生終身，下方有常見問題與引擎、模型選擇" /></figure>
+          </article>
+
+          <article class="feat rev reveal">
+            <div class="feat-text">
+              <p class="tag">隱私</p>
+              <h3>送出前列清楚，<br />個資先遮起來</h3>
+              <p>每一次呼叫 AI 前，都會列出這次要分享的檔案與內容，你按「同意並送出」才會送。</p>
+              <ul>
+                <li>預設遮蔽身分證字號、手機、個人電話和地址；保險公司客服電話保留</li>
+                <li>可以展開每個檔案，看實際送出的樣子</li>
+                <li>AI 的結果只是草稿，核對後才會存檔</li>
+                <li>不用 AI 時，所有功能都不需要網路</li>
+              </ul>
+            </div>
+            <figure class="feat-img frame"><img src="img/privacy.webp" width="1408" height="1251" loading="lazy" alt="確認送出對話框：已自動遮蔽 3 處個資，列出這次要送出的檔案" /></figure>
+          </article>
+        </div>
+      </section>
+
+      <section class="cases band warm">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="eyebrow">使用情境</p>
+            <h2>家裡管保單的那個人，就是你</h2>
+          </div>
+          <div class="case-grid">
+            <div class="case reveal">
+              <h3>🏠 幫全家管保單的人</h3>
+              <p class="case-sub">爸媽、另一半、小孩的保單都在你手上。</p>
+              <p class="case-k">原本的困擾</p>
+              <p>保單散在抽屜和好幾個業務員那裡，誰保了什麼、哪張快到期，每次都要翻半天。</p>
+              <p class="case-k">用了家保簿</p>
+              <p>依成員分組一眼看完，繳費和到期前自動提醒，連保險員都標上顏色。</p>
+            </div>
+            <div class="case reveal">
+              <h3>🏥 正在申請理賠的人</h3>
+              <p class="case-sub">住院了，才發現看不懂條款。</p>
+              <p class="case-k">原本的困擾</p>
+              <p>幾十頁的條款找不到「什麼情況不賠」，也不知道要準備哪些文件。</p>
+              <p class="case-k">用了家保簿</p>
+              <p>條款轉成文字版，直接問 AI 理賠要準備什麼；送件、補件和下一步都記在理賠追蹤裡。</p>
+            </div>
+            <div class="case reveal">
+              <h3>📈 想檢視儲蓄險的人</h3>
+              <p class="case-sub">繳了好幾年，不確定現在解約划不划算。</p>
+              <p class="case-k">原本的困擾</p>
+              <p>價值表是一整頁小字，算不出哪一年回本、現在解約拿回多少。</p>
+              <p class="case-k">用了家保簿</p>
+              <p>價值表畫成曲線，每一年的解約金、保額和已繳保費並排，比例直接算好。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="why" class="why">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="eyebrow">為什麼選家保簿</p>
+            <h2>你的保單資料，<span class="hl">只屬於你</span></h2>
+          </div>
+          <div class="why-grid">
+            <div class="why-card reveal"><span>🔒</span><h3>資料存在你的電腦</h3><p>保單、理賠、筆記和 AI 對話都是你選的資料夾裡的 Markdown 檔，任何文字編輯器都能打開，複製資料夾就是備份。</p></div>
+            <div class="why-card reveal"><span>🆓</span><h3>免費、原始碼公開</h3><p>原始碼都在 GitHub 上，沒有訂閱、沒有廣告，也沒有任何伺服器收集你的資料。</p></div>
+            <div class="why-card reveal"><span>🙅</span><h3>不用註冊帳號</h3><p>下載、打開、選一個資料夾就能開始。手動管理完全離線也能用。</p></div>
+            <div class="why-card reveal"><span>🤖</span><h3>AI 可有可無</h3><p>AI 用你自己已登入的 Claude Code、Codex 或 Antigravity；沒有裝，保單、理賠、提醒照樣能用。</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="download" class="start band">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="eyebrow">快速開始</p>
+            <h2>三個步驟，今天就整理好</h2>
+          </div>
+          <div class="steps quick">
+            <div class="qstep reveal"><b>1</b><div><h3>下載安裝</h3><p>在下方選你的系統下載，Windows、macOS、Linux 都有。</p></div></div>
+            <div class="qstep reveal"><b>2</b><div><h3>選一個資料夾</h3><p>保單都會存在這裡。建議放在會備份的位置，例如雲端硬碟同步的資料夾。</p></div></div>
+            <div class="qstep reveal"><b>3</b><div><h3>新增第一張保單</h3><p>手動輸入，或拍張保單照片讓 AI 建草稿，核對後存檔。</p></div></div>
+          </div>
+
+          <div class="dl-grid">
+            <div class="dl-card reveal" data-os="win">
+              <p class="me-tag">你的系統</p>
+              <div class="os-ico">🪟</div>
+              <h3>Windows</h3>
+              <p class="muted small">Windows 10 / 11（64 位元）</p>
+              <a class="btn btn-dark" data-asset="win" href="https://github.com/craig7351/policybook/releases/latest">安裝版（.exe）</a>
+              <a class="btn btn-soft" data-asset="portable" href="https://github.com/craig7351/policybook/releases/latest">免安裝版</a>
+            </div>
+            <div class="dl-card reveal" data-os="mac">
+              <p class="me-tag">你的系統</p>
+              <div class="os-ico">🍎</div>
+              <h3>macOS</h3>
+              <p class="muted small">macOS 11 以上，Apple 晶片與 Intel 共用</p>
+              <a class="btn btn-dark" data-asset="mac" href="https://github.com/craig7351/policybook/releases/latest">下載 .dmg</a>
+            </div>
+            <div class="dl-card reveal" data-os="linux">
+              <p class="me-tag">你的系統</p>
+              <div class="os-ico">🐧</div>
+              <h3>Linux</h3>
+              <p class="muted small">64 位元，Ubuntu 22.04 或較新的發行版</p>
+              <a class="btn btn-dark" data-asset="appimage" href="https://github.com/craig7351/policybook/releases/latest">AppImage</a>
+              <a class="btn btn-soft" data-asset="deb" href="https://github.com/craig7351/policybook/releases/latest">.deb</a>
+            </div>
+          </div>
+          <p class="dl-note muted small">全部免費<span class="ver"></span>　·　<a href="https://github.com/craig7351/policybook/releases">所有版本與更新紀錄</a></p>
+        </div>
+      </section>
+
+      <section id="trust" class="trust">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="eyebrow">安心下載</p>
+            <h2>安裝檔由公開的原始碼<br /><span class="hl">在雲端自動建置</span></h2>
+            <p class="muted">安裝檔不是在任何人的電腦上打包後手動上傳的，而是由 GitHub Actions 拿公開的原始碼建置，再直接發佈到 Release，整個過程任何人都查得到。</p>
+          </div>
+          <div class="trust-grid">
+            <div class="trust-card reveal">
+              <b>1</b><h3>原始碼完全公開</h3>
+              <p>每一行程式碼都在 GitHub 上，建置步驟寫在公開的 <a href="https://github.com/craig7351/policybook/blob/main/.github/workflows/build.yml">build.yml</a>，想自己建置也可以。</p>
+            </div>
+            <div class="trust-card reveal">
+              <b>2</b><h3>GitHub 的雲端主機建置</h3>
+              <p>推上版本標籤後，先跑完測試，再在 Windows、macOS、Linux 的乾淨主機上各自打包。</p>
+              <a href="https://github.com/craig7351/policybook/actions/workflows/build.yml">看建置紀錄 ↗</a>
+            </div>
+            <div class="trust-card reveal">
+              <b>3</b><h3>附上 SHA-256 檢查碼</h3>
+              <p>Release 由 github-actions 機器人發佈，每個檔案的檢查碼都列在 <code>SHA256SUMS.txt</code>。</p>
+              <a href="https://github.com/craig7351/policybook/releases/latest">看 Release 頁面 ↗</a>
+            </div>
+          </div>
+          <div class="verify reveal">
+            <h3>想自己確認下載的檔案沒被換過？</h3>
+            <p class="muted">算出檔案的 SHA-256，跟 <code>SHA256SUMS.txt</code> 裡同名檔案的檢查碼比對，一樣就代表跟 GitHub Actions 建出來的是同一個檔案。</p>
+            <div class="code-row"><span>Windows（PowerShell）</span><code>Get-FileHash .\PolicyBook-*-win-x64-setup.exe</code></div>
+            <div class="code-row"><span>macOS / Linux（終端機）</span><code>shasum -a 256 PolicyBook-*</code></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" class="faq band">
+        <div class="wrap narrow">
+          <div class="sec-head">
+            <p class="eyebrow">常見問題</p>
+            <h2>開始之前，你可能想知道</h2>
+          </div>
+          <details>
+            <summary>真的免費嗎？</summary>
+            <p>是的，沒有付費版、沒有廣告。唯一可能花錢的是 AI，但它用的是你自己已經在用的 Claude Code、Codex 或 Antigravity 帳號（訂閱額度）；不用 AI 也能完整管理保單。</p>
+          </details>
+          <details>
+            <summary>我的資料存在哪裡？會上傳嗎？</summary>
+            <p>全部存在你第一次開啟時選的資料夾，都是 Markdown 檔和你放進去的附件，家保簿沒有伺服器。只有在你使用 AI 功能、而且在確認視窗按下「同意並送出」時，列出的內容才會透過你電腦上的 AI 工具送給該 AI 服務商。</p>
+          </details>
+          <details>
+            <summary>要怎麼備份或換電腦？</summary>
+            <p>複製整個資料夾就好。也可以直接把資料夾放在 OneDrive、Google 雲端硬碟、iCloud 等會同步的位置，換電腦後開啟同一個資料夾即可。刪掉的東西會在「設定 → 最近刪除」保留 30 天。</p>
+          </details>
+          <details>
+            <summary>一定要裝 AI 嗎？</summary>
+            <p>不用。保單、附約、理賠、提醒、筆記、總覽都不需要 AI，也不需要網路。AI 只用在 PDF 轉文字、補齊欄位、從照片建保單和問答。</p>
+          </details>
+          <details>
+            <summary>AI 的回答可以當作理賠或投保的依據嗎？</summary>
+            <p>不行。AI 可能看錯或答錯，回答只供參考，不構成保險、法律或理財建議；權益請以保險公司的正式文件為準。匯入或補齊的結果也只是草稿，需要你核對後才會存檔。</p>
+          </details>
+          <details>
+            <summary>Windows 跳出「Windows 已保護您的電腦」？</summary>
+            <p>安裝檔還沒有購買程式碼簽章憑證，Windows 對沒簽章的新程式都會這樣提醒，不代表有問題。點「其他資訊」→「仍要執行」即可。免安裝版需要 Microsoft Edge WebView2 Runtime（Windows 11 已內建）。</p>
+          </details>
+          <details>
+            <summary>macOS 說「已損毀，無法打開」？</summary>
+            <p>同樣是因為沒有 Apple 的開發者簽章。把 App 拖進「應用程式」後，在終端機執行一次：<br /><code>xattr -cr "/Applications/家保簿 PolicyBook.app"</code></p>
+          </details>
+          <details>
+            <summary>以前用 Electron 版（v0.1）的資料可以沿用嗎？</summary>
+            <p>可以，保單與理賠的 Markdown 格式（<code>family-policy:v1</code>）沒有變，不必轉檔。第一次用新版開啟前，建議先備份資料夾。</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="final">
+        <div class="wrap">
+          <h2>下次業務員問「你有哪些保單？」<br />打開家保簿就好</h2>
+          <p>花一個下午，把全家的保單收進一本簿子。</p>
+          <a class="btn btn-light btn-lg" href="#download">免費下載家保簿 <span class="arrow">↓</span></a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap">
+        <div class="foot-row">
+          <a class="brand" href="#top"><img src="img/icon.png" alt="" width="28" height="28" />家保簿 PolicyBook</a>
+          <p class="muted small"><a href="https://github.com/craig7351/policybook">GitHub</a> · <a href="https://github.com/craig7351/policybook/issues">回報問題</a> · <a href="https://github.com/craig7351/policybook/releases">更新紀錄</a></p>
+        </div>
+        <p class="muted small">截圖中的人名、保單、保險公司與金額都是虛構的示範資料。家保簿不是保險公司或保險經紀人，不提供投保建議。Claude Code、Codex、Antigravity 分別為其所屬公司的商標，家保簿與它們無任何關聯。</p>
+      </div>
+    </footer>
+
+    <div class="lightbox" hidden><img alt="" /></div>
+    <script src="main.js"></script>
+  </body>
+</html>
