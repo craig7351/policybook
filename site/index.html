@@ -41,7 +41,7 @@
           <a class="btn btn-dark btn-lg" href="#download">免費下載 <span class="arrow">↓</span></a>
           <a class="btn btn-soft btn-lg" href="#features">看看有哪些功能</a>
         </div>
-        <p class="platforms"><span>Windows · macOS · Linux</span><span>免費</span><span>原始碼公開</span><span>不用註冊</span></p>
+        <p class="platforms"><span>Windows · macOS · Linux</span><span>免費開源（MIT）</span><span>不用註冊</span></p>
 
         <div class="hero-shot">
           <figure class="frame">
@@ -281,7 +281,7 @@
           </div>
           <div class="why-grid">
             <div class="why-card reveal"><span>🔒</span><h3>資料存在你的電腦</h3><p>保單、理賠、筆記和 AI 對話都是你選的資料夾裡的 Markdown 檔，任何文字編輯器都能打開，複製資料夾就是備份。</p></div>
-            <div class="why-card reveal"><span>🆓</span><h3>免費、原始碼公開</h3><p>原始碼都在 GitHub 上，沒有訂閱、沒有廣告，也沒有任何伺服器收集你的資料。</p></div>
+            <div class="why-card reveal"><span>🆓</span><h3>完全免費、開源</h3><p>MIT 授權，原始碼都在 GitHub 上。沒有訂閱、沒有廣告，也沒有任何伺服器收集你的資料。</p></div>
             <div class="why-card reveal"><span>🙅</span><h3>不用註冊帳號</h3><p>下載、打開、選一個資料夾就能開始。手動管理完全離線也能用。</p></div>
             <div class="why-card reveal"><span>🤖</span><h3>AI 可有可無</h3><p>AI 用你自己已登入的 Claude Code、Codex 或 Antigravity；沒有裝，保單、理賠、提醒照樣能用。</p></div>
           </div>
@@ -369,7 +369,7 @@
           </div>
           <details>
             <summary>真的免費嗎？</summary>
-            <p>是的，沒有付費版、沒有廣告。唯一可能花錢的是 AI，但它用的是你自己已經在用的 Claude Code、Codex 或 Antigravity 帳號（訂閱額度）；不用 AI 也能完整管理保單。</p>
+            <p>是的。家保簿是 MIT 授權的開源軟體，沒有付費版、沒有廣告。唯一可能花錢的是 AI，但它用的是你自己已經在用的 Claude Code、Codex 或 Antigravity 帳號（訂閱額度）；不用 AI 也能完整管理保單。</p>
           </details>
           <details>
             <summary>我的資料存在哪裡？會上傳嗎？</summary>
@@ -395,10 +395,6 @@
             <summary>macOS 說「已損毀，無法打開」？</summary>
             <p>同樣是因為沒有 Apple 的開發者簽章。把 App 拖進「應用程式」後，在終端機執行一次：<br /><code>xattr -cr "/Applications/家保簿 PolicyBook.app"</code></p>
           </details>
-          <details>
-            <summary>以前用 Electron 版（v0.1）的資料可以沿用嗎？</summary>
-            <p>可以，保單與理賠的 Markdown 格式（<code>family-policy:v1</code>）沒有變，不必轉檔。第一次用新版開啟前，建議先備份資料夾。</p>
-          </details>
         </div>
       </section>
 
@@ -415,13 +411,22 @@
       <div class="wrap">
         <div class="foot-row">
           <a class="brand" href="#top"><img src="img/icon.png" alt="" width="28" height="28" />家保簿 PolicyBook</a>
-          <p class="muted small"><a href="https://github.com/craig7351/policybook">GitHub</a> · <a href="https://github.com/craig7351/policybook/issues">回報問題</a> · <a href="https://github.com/craig7351/policybook/releases">更新紀錄</a></p>
+          <p class="muted small"><a href="https://github.com/craig7351/policybook/blob/main/LICENSE">MIT 授權</a> · <a href="https://github.com/craig7351/policybook">GitHub</a> · <a href="https://github.com/craig7351/policybook/issues">回報問題</a> · <a href="https://github.com/craig7351/policybook/releases">更新紀錄</a></p>
         </div>
+        <div class="author">
+          <span class="muted">作者 Book Ai · 有問題或建議歡迎聯絡</span>
+          <a href="https://www.facebook.com/people/Book-Ai/61584339789020/" target="_blank" rel="noopener">📘 Facebook</a>
+          <a href="https://line.me/ti/p/~book7351" target="_blank" rel="noopener">💬 LINE：book7351</a>
+          <a href="mailto:craig7351@gmail.com">✉️ craig7351@gmail.com</a>
+        </div>
+        <p class="counter" data-counter-show hidden>👀 已有 <b data-counter="visitors"></b> 位訪客來看過家保簿 · 今天 <b data-counter="today"></b> 人</p>
         <p class="muted small">截圖中的人名、保單、保險公司與金額都是虛構的示範資料。家保簿不是保險公司或保險經紀人，不提供投保建議。Claude Code、Codex、Antigravity 分別為其所屬公司的商標，家保簿與它們無任何關聯。</p>
       </div>
     </footer>
 
     <div class="lightbox" hidden><img alt="" /></div>
     <script src="main.js"></script>
+    <!-- 人數計數器（不存 IP 或個資） -->
+    <script src="https://site-counter.bookai.workers.dev/counter.js" data-site="policybook" async></script>
   </body>
 </html>

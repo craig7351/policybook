@@ -446,6 +446,11 @@ details p { margin: 0 0 20px; color: var(--muted); }
 /* ---- footer ---- */
 .foot { padding: 40px 0 56px; border-top: 1px solid var(--line); }
 .foot-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.author { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 18px 0 6px; font-size: 15px; }
+.author a { border: 1px solid var(--line); border-radius: 999px; padding: 4px 14px; color: var(--fg); }
+.author a:hover { border-color: var(--brand-1); color: var(--brand-1); text-decoration: none; }
+.foot .counter { color: var(--muted); font-size: 14px; margin: 8px 0 0; }
+.foot .counter b { color: var(--fg); }
 
 /* ---- reveal ---- */
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s, transform 0.7s; }

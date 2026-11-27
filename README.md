@@ -84,3 +84,7 @@ GitHub Actions（`.github/workflows/build.yml`）：
 git tag v1.0.0
 git push origin main v1.0.0
 ```
+
+## 授權
+
+[MIT](LICENSE)
