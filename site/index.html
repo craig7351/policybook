@@ -363,6 +363,15 @@
             <div class="code-row"><span>Windows（PowerShell）</span><code>Get-FileHash .\PolicyBook-*-win-x64-setup.exe</code></div>
             <div class="code-row"><span>macOS / Linux（終端機）</span><code>shasum -a 256 PolicyBook-*</code></div>
           </div>
+          <div class="verify diy reveal">
+            <h3>還是不放心？自己檢查原始碼、自己建置</h3>
+            <p class="muted">安裝檔還沒有購買程式碼簽章，有疑慮的話，可以完全不用我們建好的檔案：</p>
+            <ol class="diy-steps">
+              <li><b>下載原始碼</b>：<code>git clone https://github.com/craig7351/policybook.git</code>，或在 GitHub 按「Code → Download ZIP」。</li>
+              <li><b>交給你信任的 AI 檢查</b>：在資料夾裡開 Claude Code、Codex 等工具，請它分析，例如：<br /><q>請檢查這個專案會不會把我的資料傳到外部、會連到哪些網址、有沒有下載或執行可疑的程式。</q></li>
+              <li><b>自己建置</b>：照 <a href="https://github.com/craig7351/policybook#開發驗證">README 的「開發驗證」</a>安裝 Node.js 與 Rust，執行 <code>tauri build</code>，用自己建出來的版本。</li>
+            </ol>
+          </div>
         </div>
       </section>
 
@@ -395,6 +404,10 @@
           <details>
             <summary>有新版本時要怎麼更新？</summary>
             <p>v1.1.0 起，家保簿每天會檢查一次 GitHub 上有沒有新版本，有的話右上角會出現「新版本」按鈕，到「設定 → 關於」按「下載並更新」就會自動下載、驗證簽章、安裝並重新啟動。安裝版、免安裝版、macOS 與 Linux AppImage 都能自動更新；用 <code>.deb</code> 安裝的請下載新的 <code>.deb</code>。不想自動檢查，可以在「設定 → 關於」關掉。</p>
+          </details>
+          <details>
+            <summary>安裝檔安全嗎？會不會被加料？</summary>
+            <p>安裝檔是 GitHub Actions 用 GitHub 上公開的原始碼建置、直接發佈的，不經過任何人的電腦，每個檔案都附 SHA-256 檢查碼可以比對。還是有疑慮的話，可以把原始碼下載回來，交給你信任的 AI 分析後再自己建置，詳見上方<a href="#trust">「安心下載」</a>。</p>
           </details>
           <details>
             <summary>Windows 跳出「Windows 已保護您的電腦」？</summary>
