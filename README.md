@@ -4,7 +4,7 @@
 
 本機的家庭保單管理工具。保單、理賠、筆記與 AI 對話都以 Markdown 檔存在你選的資料夾，可以直接備份或用任何文字編輯器開啟；本軟體沒有伺服器。
 
-以 Tauri 2／Rust 開發，提供 Windows、macOS、Linux 版本。沿用 Electron 時期（v0.1）的 Markdown 保單及理賠格式（`family-policy:v1`），不必轉檔；初次開啟既有資料夾前，建議先備份。
+以 Tauri 2／Rust 開發，提供 Windows、macOS、Linux 版本。
 
 ## 功能
 
