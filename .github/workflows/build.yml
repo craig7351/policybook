@@ -44,6 +44,8 @@ jobs:
           workspaces: src-tauri
       - name: Frontend IPC bridge
         run: node --test tests/bridge.test.cjs
+      - name: Frontend smoke test (headless Edge, fictional data)
+        run: node tests/smoke.mjs
       - name: Rust formatting
         run: cargo fmt --all --manifest-path src-tauri/Cargo.toml -- --check
       - name: Clippy (warnings are errors)

@@ -60,6 +60,7 @@ Debug 記錄只有事件類別，不含保單內容、檔案路徑或憑證，�
 
 ```powershell
 node --test tests/bridge.test.cjs
+node tests/smoke.mjs   # 用 Edge/Chrome 無頭模式走過所有頁面（假資料），有任何 JS 錯誤就失敗
 cargo fmt --all --manifest-path src-tauri/Cargo.toml -- --check
 cargo clippy --locked --manifest-path src-tauri/Cargo.toml --target x86_64-pc-windows-msvc --all-targets
 cargo test --locked --manifest-path src-tauri/Cargo.toml --target x86_64-pc-windows-msvc

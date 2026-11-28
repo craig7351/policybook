@@ -2,7 +2,9 @@
 //! (Windows.Data.Pdf), for AI engines that only accept images.
 
 /// More pages than this are refused rather than silently cut.
+#[cfg(windows)]
 pub const MAX_PAGES: u32 = 40;
+#[cfg(windows)]
 const FAILED: &str = "無法把 PDF 轉成圖片（可能有密碼保護或檔案損壞）。";
 
 /// Every page of `pdf` as a PNG `width` pixels wide, in order.
