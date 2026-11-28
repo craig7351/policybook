@@ -30,7 +30,7 @@ AI 功能透過電腦上已安裝並登入的命令列工具執行，三者都�
 - 執行檔可自動尋找（PATH／常見安裝位置），也可在「設定 → AI」用系統視窗指定；選過的路徑記在資料夾的設定檔。為避免透過指令殼層執行，不直接啟動 `.cmd` 或 `.ps1`。
 - 每次送出前都會列出要分享的內容，確認後才送出。預設遮蔽身分證字號、手機、個人電話與地址；保險公司客服電話保留。「PDF 轉文字」會送出整份 PDF，這一步無法遮蔽。
 - 匯入或補齊的結果只是草稿，必須核對後才會存檔。首次測試建議用假資料。
-- 不使用 AI 時，保單、理賠及總覽都不需要網路。
+- 不使用 AI 時，保單、理賠及總覽都不需要網路（只有每天一次的檢查更新，可在「設定 → 關於」關閉）。
 
 ## 安裝
 
@@ -43,6 +43,14 @@ AI 功能透過電腦上已安裝並登入的命令列工具執行，三者都�
 | Linux x64 | `-linux-x64.AppImage` 或 `-linux-x64.deb` |
 
 所有檔案都未經程式碼簽章：Windows 會出現 SmartScreen 警告（「其他資訊」→「仍要執行」）；macOS 第一次開啟若顯示「已損毀」，請執行 `xattr -cr "/Applications/家保簿 PolicyBook.app"`。
+
+## 更新
+
+v1.1.0 起，App 每天最多檢查一次 GitHub 上的 `latest.json`；有新版本時右上角會出現提示，到「設定 → 關於」可下載並更新。下載的檔案都會用 `tauri.conf.json` 裡的公鑰驗證簽章後才安裝：
+
+- Windows 安裝版、macOS、Linux AppImage：由 Tauri updater 安裝後重新啟動。
+- Windows 免安裝版：下載新版免安裝執行檔並原地替換（舊檔暫存為 `.old`，下次啟動時刪除）。
+- Linux `.deb`：只提示有新版本，需自行下載安裝。
 
 Debug 記錄只有事件類別，不含保單內容、檔案路徑或憑證，可在「設定 → 診斷」複製。
 
@@ -77,6 +85,8 @@ GitHub Actions（`.github/workflows/build.yml`）：
 - 推送 `v*.*.*` 標籤：測試通過後在 Windows、macOS、Linux 打包，並建立 GitHub Release（附 `SHA256SUMS.txt`）。標籤必須和 `tauri.conf.json` 的版本一致。
 - 手動執行（Run workflow）：只打包，產物放在 workflow 的 Artifacts，不建立 Release。
 - 介紹網頁在 `site/`（純 HTML，截圖只能用虛構資料）；改動推上 main 後由 `.github/workflows/pages.yml` 部署到 GitHub Pages。只改 `site/` 不會觸發測試與打包。
+
+更新簽章：CI 用 repo secret `TAURI_SIGNING_PRIVATE_KEY`（無密碼）簽 Windows 安裝檔與免安裝檔、macOS `.app.tar.gz`、Linux AppImage，再由 `.github/scripts/updater-manifest.mjs` 產生 `latest.json`。私鑰遺失就無法再發佈能讓舊版自動更新的版本，請另外備份。可選的 `release-notes/vX.Y.Z.md` 會同時放進 Release 說明與 App 的更新提示。
 
 發新版：同步修改 `src-tauri/tauri.conf.json`、`src-tauri/Cargo.toml`（及 `Cargo.lock`）的版本，commit 後：
 

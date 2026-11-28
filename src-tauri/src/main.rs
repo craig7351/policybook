@@ -4,6 +4,7 @@ mod claude;
 mod engines;
 mod mask;
 mod pdfpages;
+mod update;
 mod vault;
 
 use base64::{engine::general_purpose::STANDARD, Engine as _};
@@ -2292,10 +2293,13 @@ fn main() {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_clipboard_manager::init())
+        .plugin(tauri_plugin_updater::Builder::new().build())
         .manage(Desk::default())
+        .manage(update::Pending::default())
         .setup(|app| {
             let info = app.state::<Desk>();
             info.log("app_ready");
+            update::clean_up();
             WebviewWindowBuilder::from_config(app.handle(), &app.config().app.windows[0])?
                 .on_navigation(|url| {
                     (url.scheme() == "tauri" && url.host_str() == Some("localhost"))
@@ -2347,6 +2351,12 @@ fn main() {
             list_trash,
             restore_trash,
             delete_trash,
+            update::update_options,
+            update::set_auto_update,
+            update::check_update,
+            update::update_progress,
+            update::install_update,
+            update::open_release_page,
             get_prefs,
             save_prefs,
             open_vault_folder,

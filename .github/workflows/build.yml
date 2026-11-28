@@ -64,14 +64,14 @@ jobs:
             target: x86_64-pc-windows-msvc
             rust_targets: x86_64-pc-windows-msvc
             bundles: nsis
-            config: '{}'
+            config: '{"bundle":{"createUpdaterArtifacts":true}}'
             extra: --no-binary-patching
           - name: macOS (Apple silicon + Intel)
             os: macos-latest
             target: universal-apple-darwin
             rust_targets: aarch64-apple-darwin x86_64-apple-darwin
             bundles: app,dmg
-            config: '{}'
+            config: '{"bundle":{"createUpdaterArtifacts":true}}'
             extra: ''
           - name: Linux x64
             os: ubuntu-22.04
@@ -79,7 +79,7 @@ jobs:
             rust_targets: x86_64-unknown-linux-gnu
             bundles: deb,appimage
             # Debian package names must be ASCII.
-            config: '{"productName":"PolicyBook"}'
+            config: '{"productName":"PolicyBook","bundle":{"createUpdaterArtifacts":true}}'
             extra: ''
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
@@ -108,12 +108,19 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev patchelf file
+      # Updater packages are signed with the key whose public half is in tauri.conf.json.
       - name: Build
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ''
         run: >-
           npm exec --yes --package=${{ env.TAURI_CLI }} --
           tauri build --ci --no-sign ${{ matrix.extra }} --target ${{ matrix.target }} --bundles ${{ matrix.bundles }}
           --config '${{ matrix.config }}' -- --locked
       - name: Stage packages
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ''
         run: |
           set -euo pipefail
           version=$(node -p "require('./src-tauri/tauri.conf.json').version")
@@ -123,11 +130,17 @@ jobs:
           case "${{ runner.os }}" in
             Windows)
               cp "$(one "$rel/bundle/nsis/*-setup.exe")" "$out/PolicyBook-$version-win-x64-setup.exe"
-              cp "$rel/policybook.exe" "$out/PolicyBook-$version-win-x64-portable.exe" ;;
+              cp "$(one "$rel/bundle/nsis/*-setup.exe.sig")" "$out/PolicyBook-$version-win-x64-setup.exe.sig"
+              cp "$rel/policybook.exe" "$out/PolicyBook-$version-win-x64-portable.exe"
+              # The portable exe updates itself, so it gets its own signature.
+              npm exec --yes --package=${{ env.TAURI_CLI }} -- tauri signer sign "$out/PolicyBook-$version-win-x64-portable.exe" < /dev/null ;;
             macOS)
-              cp "$(one "$rel/bundle/dmg/*.dmg")" "$out/PolicyBook-$version-macos-universal.dmg" ;;
+              cp "$(one "$rel/bundle/dmg/*.dmg")" "$out/PolicyBook-$version-macos-universal.dmg"
+              cp "$(one "$rel/bundle/macos/*.app.tar.gz")" "$out/PolicyBook-$version-macos-universal.app.tar.gz"
+              cp "$(one "$rel/bundle/macos/*.app.tar.gz.sig")" "$out/PolicyBook-$version-macos-universal.app.tar.gz.sig" ;;
             Linux)
               cp "$(one "$rel/bundle/appimage/*.AppImage")" "$out/PolicyBook-$version-linux-x64.AppImage"
+              cp "$(one "$rel/bundle/appimage/*.AppImage.sig")" "$out/PolicyBook-$version-linux-x64.AppImage.sig"
               cp "$(one "$rel/bundle/deb/*.deb")" "$out/PolicyBook-$version-linux-x64.deb" ;;
           esac
           for f in "$out"/*; do [ -s "$f" ] || { echo "empty: $f"; exit 1; }; done
@@ -166,10 +179,16 @@ jobs:
           [ "$TAG" = "v$version" ] || { echo "Tag $TAG does not match app version $version"; exit 1; }
           grep -q "^version = \"$version\"" src-tauri/Cargo.toml || { echo "Cargo.toml version mismatch"; exit 1; }
           cd assets
-          [ "$(ls -1 | wc -l | tr -d ' ')" = 5 ] || { ls -la; echo "expected 5 packages"; exit 1; }
-          sha256sum PolicyBook-* > SHA256SUMS.txt
+          [ "$(ls -1 | wc -l | tr -d ' ')" = 10 ] || { ls -la; echo "expected 10 files (6 packages, 4 signatures)"; exit 1; }
+          # Optional per-version notes: shown in the app's update box and on the release page.
+          changes="../release-notes/$TAG.md"
+          node ../.github/scripts/updater-manifest.mjs . "$TAG" "$GITHUB_REPOSITORY" "$changes"
+          packages=$(ls PolicyBook-* | grep -v '\.sig$')
+          sha256sum $packages > SHA256SUMS.txt
           cat SHA256SUMS.txt
-          cat > ../notes.md <<'NOTES'
+          : > ../notes.md
+          if [ -f "$changes" ]; then { echo '## 更新內容'; echo; cat "$changes"; echo; } > ../notes.md; fi
+          cat >> ../notes.md <<'NOTES'
           ## 下載
 
           | 系統 | 檔案 |
@@ -184,11 +203,13 @@ jobs:
           - **macOS**：第一次開啟若顯示「無法打開」或「已損毀」，把 App 拖到「應用程式」後，在終端機執行 `xattr -cr "/Applications/家保簿 PolicyBook.app"`，再打開一次。
           - **Linux**：AppImage 需先 `chmod +x` 再執行。
 
+          已安裝 v1.1.0 以上的版本，可在 App 的「設定 → 關於」直接更新（`.deb` 除外）。`.app.tar.gz` 與 `latest.json` 是自動更新用的檔案，不需要下載。
+
           可用 `SHA256SUMS.txt` 核對下載的檔案。
           NOTES
           if gh release view "$TAG" >/dev/null 2>&1; then
             echo "Release $TAG already exists; replacing its packages."
-            gh release upload "$TAG" PolicyBook-* SHA256SUMS.txt --clobber
+            gh release upload "$TAG" $packages SHA256SUMS.txt latest.json --clobber
           else
-            gh release create "$TAG" PolicyBook-* SHA256SUMS.txt --title "家保簿 PolicyBook $TAG" --notes-file ../notes.md --verify-tag
+            gh release create "$TAG" $packages SHA256SUMS.txt latest.json --title "家保簿 PolicyBook $TAG" --notes-file ../notes.md --verify-tag
           fi

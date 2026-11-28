@@ -4,7 +4,7 @@
   const core = window.__TAURI__?.core;
   if (typeof core?.invoke !== 'function') return;
   // Polled or per-thumbnail commands would flood the Debug log.
-  const quiet = new Set(['get_diagnostics', 'copy_diagnostics', 'ai_progress', 'photo_preview']);
+  const quiet = new Set(['get_diagnostics', 'copy_diagnostics', 'ai_progress', 'photo_preview', 'update_progress']);
   const invoke = (command, args) => {
     const result = core.invoke(command, args);
     if (quiet.has(command)) return result;
@@ -51,6 +51,12 @@
     listTrash: () => invoke('list_trash'),
     restoreTrash: id => invoke('restore_trash', {id}),
     deleteTrash: id => invoke('delete_trash', {id: id ?? null}),
+    updateOptions: () => invoke('update_options'),
+    setAutoUpdate: on => invoke('set_auto_update', {on: !!on}),
+    checkUpdate: startup => invoke('check_update', {startup: !!startup}),
+    updateProgress: () => invoke('update_progress'),
+    installUpdate: () => invoke('install_update'),
+    openReleasePage: () => invoke('open_release_page'),
     getPrefs: () => invoke('get_prefs'),
     savePrefs: prefs => invoke('save_prefs', {prefs}),
     openVaultFolder: () => invoke('open_vault_folder'),

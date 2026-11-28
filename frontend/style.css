@@ -621,3 +621,8 @@ html[data-font="s"]{font-size:93.75%}html[data-font="l"]{font-size:112.5%}html[d
 /* 最近刪除 */
 .trash-list li .pill{flex:none;min-width:3.6rem;text-align:center}
 .danger-text{color:var(--danger)}
+.update-btn{color:var(--accent)!important;font-weight:700!important}
+.update-box{display:grid;gap:.35rem;margin:.4rem 0 .6rem;padding:.9rem 1rem;border:1px solid var(--accent);border-radius:.8rem;background:var(--accent-soft)}
+.update-box p{margin:.2rem 0}
+.update-notes{white-space:pre-wrap;max-height:12rem;overflow:auto}
+.set-note[data-error="true"]{color:var(--danger, #c0392b)}

@@ -56,5 +56,16 @@
       "signingIdentity": "-",
       "minimumSystemVersion": "11.0"
     }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDQ3MjU0NkYzRTJGRDk2QjAKUldTd2x2M2k4MFlsUndYTW90UFJ1ZXNpNmp3cUJtNG1KbzRaQkhkNjRwZjROZ3MrcmJQUFF3VXQK",
+      "endpoints": [
+        "https://github.com/craig7351/policybook/releases/latest/download/latest.json"
+      ],
+      "windows": {
+        "installMode": "passive"
+      }
+    }
   }
 }
