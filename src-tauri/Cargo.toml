@@ -1,6 +1,6 @@
 [package]
 name = "policybook"
-version = "1.1.0"
+version = "1.1.1"
 description = "家保簿 PolicyBook 桌面版"
 license = "MIT"
 edition = "2021"
