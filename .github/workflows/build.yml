@@ -108,15 +108,12 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev patchelf file
-      # Updater packages are signed with the key whose public half is in tauri.conf.json.
       - name: Build
-        env:
-          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
-          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ''
         run: >-
           npm exec --yes --package=${{ env.TAURI_CLI }} --
           tauri build --ci --no-sign ${{ matrix.extra }} --target ${{ matrix.target }} --bundles ${{ matrix.bundles }}
           --config '${{ matrix.config }}' -- --locked
+      # Updater packages are signed with the key whose public half is in tauri.conf.json.
       - name: Stage packages
         env:
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
@@ -130,19 +127,19 @@ jobs:
           case "${{ runner.os }}" in
             Windows)
               cp "$(one "$rel/bundle/nsis/*-setup.exe")" "$out/PolicyBook-$version-win-x64-setup.exe"
-              cp "$(one "$rel/bundle/nsis/*-setup.exe.sig")" "$out/PolicyBook-$version-win-x64-setup.exe.sig"
-              cp "$rel/policybook.exe" "$out/PolicyBook-$version-win-x64-portable.exe"
-              # The portable exe updates itself, so it gets its own signature.
-              npm exec --yes --package=${{ env.TAURI_CLI }} -- tauri signer sign "$out/PolicyBook-$version-win-x64-portable.exe" < /dev/null ;;
+              cp "$rel/policybook.exe" "$out/PolicyBook-$version-win-x64-portable.exe" ;;
             macOS)
               cp "$(one "$rel/bundle/dmg/*.dmg")" "$out/PolicyBook-$version-macos-universal.dmg"
-              cp "$(one "$rel/bundle/macos/*.app.tar.gz")" "$out/PolicyBook-$version-macos-universal.app.tar.gz"
-              cp "$(one "$rel/bundle/macos/*.app.tar.gz.sig")" "$out/PolicyBook-$version-macos-universal.app.tar.gz.sig" ;;
+              cp "$(one "$rel/bundle/macos/*.app.tar.gz")" "$out/PolicyBook-$version-macos-universal.app.tar.gz" ;;
             Linux)
               cp "$(one "$rel/bundle/appimage/*.AppImage")" "$out/PolicyBook-$version-linux-x64.AppImage"
-              cp "$(one "$rel/bundle/appimage/*.AppImage.sig")" "$out/PolicyBook-$version-linux-x64.AppImage.sig"
               cp "$(one "$rel/bundle/deb/*.deb")" "$out/PolicyBook-$version-linux-x64.deb" ;;
           esac
+          # --no-sign also skips updater signing, so sign the update packages here.
+          for f in "$out"/*-setup.exe "$out"/*-portable.exe "$out"/*.app.tar.gz "$out"/*.AppImage; do
+            [ -e "$f" ] || continue
+            npm exec --yes --package=${{ env.TAURI_CLI }} -- tauri signer sign "$f" < /dev/null
+          done
           for f in "$out"/*; do [ -s "$f" ] || { echo "empty: $f"; exit 1; }; done
           ls -la "$out" | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v7
