@@ -28,7 +28,7 @@
   const hasPickBridge = () => typeof window.desk?.pickVault === 'function';
   mark(hasPickBridge() ? 'preload_available' : 'preload_missing');
   window.addEventListener('error', e => {
-    if (e.target instanceof HTMLScriptElement && e.target.getAttribute('src') === 'renderer.js') {
+    if (e.target instanceof HTMLScriptElement && /^app\/[\w-]+\.js$/.test(e.target.getAttribute('src') || '')) {
       mark('renderer_resource_failed');
     } else if (e.target === window || e instanceof ErrorEvent) mark('renderer_error');
   }, true);

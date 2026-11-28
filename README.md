@@ -76,7 +76,7 @@ $env:LIVE_FILL_ENGINES = "claude,codex,agy"   # 預設三者都跑
 cargo test --locked --manifest-path src-tauri/Cargo.toml --target x86_64-pc-windows-msvc live_fill -- --ignored --nocapture
 ```
 
-前端結構：`frontend/` 是純 HTML／JS（無打包工具），`bridge.js` 是唯一的 IPC 入口；使用說明內容在 `help.js`，截圖在 `frontend/help/`（只能使用虛構資料）。
+前端結構：`frontend/` 是純 HTML／JS（無打包工具），`bridge.js` 是唯一的 IPC 入口；畫面程式在 `frontend/app/`，依功能分檔（`core.js` 共用工具與狀態、`policies.js`、`notes.js`、`ai.js`、`settings.js`、`photos.js` 等），以一般 `<script>` 依 `index.html` 的順序載入、共用全域範圍，`main.js` 最後載入並啟動；使用說明內容在 `help.js`，截圖在 `frontend/help/`（只能使用虛構資料）。
 
 ## 發佈
 
